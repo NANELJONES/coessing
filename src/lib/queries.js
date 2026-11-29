@@ -151,11 +151,16 @@ export const GET_SCHOOL_PARTNERS = gql`
 
 export const GET_COMMUNITY_VOICES = gql`
   query GetCommunityVoices($first: Int!, $skip: Int!) {
-    communityVoicesConnection(first: $first, skip: $skip, orderBy: createdAt_DESC) {
+    communityVoicesConnection(
+      first: $first
+      skip: $skip
+      orderBy: createdAt_DESC
+      where: { schoolType: coessing }
+    ) {
       edges {
         node {
           id
-          voice { url }
+          voice { url mimeType }
         }
       }
       pageInfo {
@@ -232,6 +237,45 @@ export const GET_TESTIMONIALS = gql`
 `
 
 // Query to get all schools for filtering (to extract unique years)
+export const GET_SCHOOL_GALLERY = gql`
+  query GetSchoolGallery($id: ID!) {
+    school(where: { id: $id }) {
+      id
+      schoolType
+      gallery {
+        url
+        mimeType
+        fileName
+      }
+    }
+  }
+`
+
+export const GET_PROMINENT_DISPLAYS = gql`
+  query GetProminentDisplays($first: Int!, $skip: Int!) {
+    prominentDisplaysAndPresentationsConnection(
+      first: $first
+      skip: $skip
+      orderBy: createdAt_DESC
+    ) {
+      edges {
+        node {
+          id
+          title
+          file {
+            url
+            mimeType
+            fileName
+          }
+        }
+      }
+      pageInfo {
+        hasNextPage
+      }
+    }
+  }
+`
+
 export const GET_ALL_SCHOOLS_FOR_FILTERS = gql`
   query GetAllSchoolsForFilters {
     schoolsConnection(first: 1000, where: { schoolType: coessing }) {

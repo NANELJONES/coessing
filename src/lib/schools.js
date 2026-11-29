@@ -10,7 +10,10 @@ import {
   GET_TESTIMONIALS,
   GET_TESTIMONIAL_YEARS,
   GET_SCHOOLS_LIST,
+  GET_SCHOOL_GALLERY,
+  GET_PROMINENT_DISPLAYS,
 } from './queries'
+import { activityGroupLabel, isActivityGroup } from './activityGroups'
 
 /** Prefer slug for URLs; fall back to id when slug is missing. */
 export function getSchoolPath(school) {
@@ -204,6 +207,142 @@ export async function getTestimonials(first = 10, skip = 0, year) {
   } catch (error) {
     console.error('Error fetching testimonials:', error)
     return { items: [], pageInfo: { hasNextPage: false } }
+  }
+}
+
+function mapMedia(asset) {
+  if (!asset?.url) return null
+  return {
+    url: asset.url,
+    mimeType: asset.mimeType || '',
+    fileName: asset.fileName || '',
+  }
+}
+
+function assertSchoolId(schoolId) {
+  if (!schoolId) return ''
+  if (!/^[A-Za-z0-9]+$/.test(schoolId)) {
+    throw new Error('Invalid school id')
+  }
+  return schoolId
+}
+
+function activityContentsQuery({ schoolId, activityType }) {
+  const schoolFilters = ['schoolType: coessing']
+  const id = schoolId ? assertSchoolId(schoolId) : ''
+  if (id) schoolFilters.push(`id: "${id}"`)
+
+  const where = [`school: { ${schoolFilters.join(', ')} }`]
+  if (activityType) {
+    if (!isActivityGroup(activityType)) throw new Error('Invalid activity group')
+    where.push(`activityType: ${activityType}`)
+  }
+
+  return `
+    query GetActivityContents($first: Int!, $skip: Int!) {
+      activityContentsConnection(
+        first: $first
+        skip: $skip
+        orderBy: createdAt_DESC
+        where: { ${where.join(', ')} }
+      ) {
+        edges {
+          node {
+            id
+            activityType
+            gallery { url mimeType fileName }
+            school { id slug schoolName schoolYear }
+          }
+        }
+        pageInfo { hasNextPage }
+      }
+    }
+  `
+}
+
+function mapActivity(node) {
+  return {
+    id: node.id,
+    activityType: node.activityType || '',
+    activityLabel: activityGroupLabel(node.activityType),
+    gallery: (node.gallery || []).map(mapMedia).filter(Boolean),
+    schoolId: node.school?.id || '',
+    schoolSlug: node.school?.slug || '',
+    schoolName: node.school?.schoolName || '',
+    schoolYear: node.school?.schoolYear ?? null,
+  }
+}
+
+export async function getSchoolGallery(id, first = 12, skip = 0) {
+  try {
+    if (!assertSchoolId(id)) {
+      return { items: [], total: 0, pageInfo: { hasNextPage: false } }
+    }
+
+    const data = await graphcms.request(GET_SCHOOL_GALLERY, { id })
+    const school = data.school
+    if (!school || school.schoolType !== 'coessing') {
+      return { items: [], total: 0, pageInfo: { hasNextPage: false } }
+    }
+
+    const all = (school.gallery || []).map(mapMedia).filter(Boolean)
+    const start = Math.max(0, skip)
+    const size = Math.max(1, first)
+    return {
+      items: all.slice(start, start + size),
+      total: all.length,
+      pageInfo: { hasNextPage: start + size < all.length },
+    }
+  } catch (error) {
+    console.error('Error fetching school gallery:', error)
+    return { items: [], total: 0, pageInfo: { hasNextPage: false } }
+  }
+}
+
+export async function getActivityContents({ first = 12, skip = 0, schoolId, activityType } = {}) {
+  try {
+    const query = activityContentsQuery({ schoolId, activityType })
+    const data = await graphcms.request(query, { first, skip })
+    const connection = data.activityContentsConnection
+    const edges = connection?.edges || []
+    return {
+      items: edges.map((edge) => mapActivity(edge.node)),
+      pageInfo: connection?.pageInfo || { hasNextPage: false },
+    }
+  } catch (error) {
+    console.error('Error fetching activity contents:', error)
+    return { items: [], pageInfo: { hasNextPage: false } }
+  }
+}
+
+export async function getProminentDisplays() {
+  try {
+    const items = []
+    let skip = 0
+    const first = 50
+    let hasNext = true
+
+    while (hasNext) {
+      const data = await graphcms.request(GET_PROMINENT_DISPLAYS, { first, skip })
+      const connection = data.prominentDisplaysAndPresentationsConnection
+      const edges = connection?.edges || []
+      for (const edge of edges) {
+        const node = edge.node
+        items.push({
+          id: node.id,
+          title: node.title || 'Untitled',
+          files: (node.file || []).map(mapMedia).filter(Boolean),
+        })
+      }
+      hasNext = Boolean(connection?.pageInfo?.hasNextPage)
+      skip += first
+      if (!edges.length) break
+    }
+
+    return items
+  } catch (error) {
+    console.error('Error fetching prominent displays:', error)
+    return []
   }
 }
 

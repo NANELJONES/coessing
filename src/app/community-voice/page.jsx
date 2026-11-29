@@ -32,7 +32,7 @@ const Page = () => {
             const url = files[i]?.url
             if (!url || seenUrlsRef.current.has(url)) continue
             seenUrlsRef.current.add(url)
-            batch.push({ url, key: `${node.id}-${i}` })
+            batch.push({ url, key: `${node.id}-${i}`, mimeType: files[i]?.mimeType || '' })
           }
         }
         if (batch.length) setImages(prev => [...prev, ...batch])
@@ -73,18 +73,25 @@ const Page = () => {
       {/* Masonry layout via CSS columns */}
       <Layout>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {images.map(({ url, key }) => (
-          <a key={key} href={url} target="_blank" rel="noreferrer" className="inline-block w-full mb-4 h-auto break-inside-avoid">
-            <Image
-              src={url}
-              alt="voice"
-              width={1200}
-              height={800}
-              sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="w-full h-auto object-cover shadow"
-            />
-          </a>
-        ))}
+        {images.map(({ url, key, mimeType }) => {
+          const video = (mimeType || '').startsWith('video/') || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url)
+          return (
+            <a key={key} href={url} target="_blank" rel="noreferrer" className="inline-block w-full mb-4 h-auto break-inside-avoid">
+              {video ? (
+                <video src={url} controls playsInline className="w-full h-auto bg-black shadow" />
+              ) : (
+                <Image
+                  src={url}
+                  alt="voice"
+                  width={1200}
+                  height={800}
+                  sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="w-full h-auto object-cover shadow"
+                />
+              )}
+            </a>
+          )
+        })}
       </div>
       </Layout>
       {/* Sentinel for infinite scroll */}

@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import ImageModal from './ImageModal'
 
-const GallerySection = ({ schoolSlug }) => {
+const GallerySection = ({ schoolSlug, hideHeading = false, onAvailability }) => {
   const [galleries, setGalleries] = useState([])
   const [loading, setLoading] = useState(false)
   const [hasNextPage, setHasNextPage] = useState(true)
@@ -11,6 +11,8 @@ const GallerySection = ({ schoolSlug }) => {
   const [modalImage, setModalImage] = useState({ url: '', alt: '' })
   const [isModalOpen, setIsModalOpen] = useState(false)
   const observerRef = useRef()
+  const onAvailabilityRef = useRef(onAvailability)
+  onAvailabilityRef.current = onAvailability
 
   const fetchGalleries = useCallback(async (pageNum = 0) => {
     if (loading) return
@@ -21,16 +23,21 @@ const GallerySection = ({ schoolSlug }) => {
       const data = await response.json()
       
       if (data.success) {
+        const incoming = Array.isArray(data.data) ? data.data : []
         if (pageNum === 0) {
-          setGalleries(data.data)
+          setGalleries(incoming)
+          onAvailabilityRef.current?.(incoming.length > 0 || Boolean(data.pageInfo?.hasNextPage))
         } else {
-          setGalleries(prev => [...prev, ...data.data])
+          setGalleries(prev => [...prev, ...incoming])
         }
         setHasNextPage(data.pageInfo.hasNextPage)
         setPage(pageNum + 1)
+      } else if (pageNum === 0) {
+        onAvailabilityRef.current?.(false)
       }
     } catch (error) {
       console.error('Error fetching galleries:', error)
+      if (pageNum === 0) onAvailabilityRef.current?.(false)
     } finally {
       setLoading(false)
     }
@@ -65,6 +72,7 @@ const GallerySection = ({ schoolSlug }) => {
   }
 
   if (galleries.length === 0 && !loading) {
+    if (hideHeading) return null
     return (
       <div className="text-center py-12">
         <p className=" text-lg">No gallery content available for this school.</p>
@@ -75,7 +83,7 @@ const GallerySection = ({ schoolSlug }) => {
 
   return (
     <div className="space-y-8">
-      <h2 className="text-4xl font-bold  mb-8">Gallery</h2>
+      {!hideHeading && <h2 className="text-4xl font-bold  mb-8">Gallery</h2>}
       
       <div className="space-y-12">
         {galleries.map((gallery, index) => (

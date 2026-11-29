@@ -4,6 +4,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useSchoolContext } from '@/contexts/SchoolContext'
 import GallerySection from '@/app/components/GallerySection'
+import SchoolGallery from '@/app/components/SchoolGallery'
+import SchoolActivities from '@/app/components/SchoolActivities'
 import { RichText } from '@graphcms/rich-text-react-renderer'
 import { getSchoolKey, getSchoolPath, transformSchoolData } from '@/lib/schools'
 import { FiMapPin, FiArrowLeft } from 'react-icons/fi'
@@ -149,6 +151,9 @@ const SchoolDetailClient = ({ slug }) => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [activeSection, setActiveSection] = useState('overview')
+  const [hasActivities, setHasActivities] = useState(false)
+  const [hasFieldGallery, setHasFieldGallery] = useState(null)
+  const [hasAlbums, setHasAlbums] = useState(null)
 
   useEffect(() => {
     const fetchSchool = async () => {
@@ -181,13 +186,14 @@ const SchoolDetailClient = ({ slug }) => {
     if (transformedSchool.excerpt) items.push({ id: 'about', title: 'About' })
     if (school?.schoolDetails?.raw) items.push({ id: 'details', title: 'Details' })
     if (transformedSchool.instructors?.length) items.push({ id: 'instructors', title: 'Instructors' })
+    if (hasActivities) items.push({ id: 'activities', title: 'Activities' })
     items.push({ id: 'gallery', title: 'Gallery' })
     if (transformedSchool.funders?.length) items.push({ id: 'funders', title: 'Funders' })
     if (transformedSchool.schoolPartners?.length) {
       items.push({ id: 'school-partners', title: 'School Partners' })
     }
     return items
-  }, [transformedSchool, school])
+  }, [transformedSchool, school, hasActivities])
 
   useEffect(() => {
     const onScroll = () => {
@@ -383,8 +389,23 @@ const SchoolDetailClient = ({ slug }) => {
               </section>
             )}
 
+            <SchoolActivities schoolId={school.id} onAvailability={setHasActivities} />
+
             <section id="gallery" className="scroll-mt-28">
-              <GallerySection schoolSlug={transformedSchool.slug} />
+              <h2 className="!text-[3em] md:!text-[4em] leading-none mb-8">Gallery</h2>
+              <div className="space-y-12">
+                <SchoolGallery schoolId={school.id} onAvailability={setHasFieldGallery} />
+                {transformedSchool.slug ? (
+                  <GallerySection
+                    schoolSlug={transformedSchool.slug}
+                    hideHeading
+                    onAvailability={setHasAlbums}
+                  />
+                ) : null}
+              </div>
+              {hasFieldGallery === false && (hasAlbums === false || !transformedSchool.slug) && (
+                <p className="text-lg">No gallery content available for this school.</p>
+              )}
             </section>
 
             {transformedSchool.funders?.length > 0 && (
