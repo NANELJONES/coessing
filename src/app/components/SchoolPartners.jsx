@@ -30,8 +30,9 @@ const SchoolPartners = () => {
   if (loading) {
     return (
       <div className="w-full py-12">
-        <h2 className="!text-[3em] md:!text-[4em] text-white mb-4">School Partners</h2>
-        <p className="text-white/70">Loading school partners...</p>
+        <h2 className="!text-[3em] md:!text-[4em] text-white mb-4">Our Partners</h2>
+        <p className="text-white/80 max-w-2xl mb-8">Host Institutions and Other Partners</p>
+        <p className="text-white/70">Loading partners...</p>
       </div>
     )
   }
@@ -39,9 +40,10 @@ const SchoolPartners = () => {
   if (error || partners.length === 0) {
     return (
       <div className="w-full py-12">
-        <h2 className="!text-[3em] md:!text-[4em] text-white mb-4">School Partners</h2>
+        <h2 className="!text-[3em] md:!text-[4em] text-white mb-4">Our Partners</h2>
+        <p className="text-white/80 max-w-2xl mb-8">Host Institutions and Other Partners</p>
         <p className="text-white/70">
-          {error || 'No school partners available at this time.'}
+          {error || 'No partners available at this time.'}
         </p>
       </div>
     )
@@ -49,9 +51,9 @@ const SchoolPartners = () => {
 
   return (
     <div className="w-full py-12">
-      <h2 className="!text-[3em] md:!text-[4em] text-white mb-4">School Partners</h2>
+      <h2 className="!text-[3em] md:!text-[4em] text-white mb-4">Our Partners</h2>
       <p className="text-white/80 max-w-2xl mb-8">
-        Host institutions and school partners that make each COESSING year possible.
+        Host Institutions and Other Partners
       </p>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">

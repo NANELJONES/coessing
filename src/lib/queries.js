@@ -262,6 +262,7 @@ export const GET_PROMINENT_DISPLAYS = gql`
         node {
           id
           title
+          link
           file {
             url
             mimeType

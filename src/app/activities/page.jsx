@@ -106,9 +106,9 @@ const Page = () => {
   return (
     <div className="min-h-screen w-full px-4 md:px-8 py-10 bg-gradient-to-b from-primary_color to-[#103F56]">
       <div className="mb-8 max-w-3xl">
-        <h1 className="text-white !text-[2.4em] md:!text-[4.5em] leading-none">Activities</h1>
+        <h1 className="text-white !text-[2.4em] md:!text-[4.5em] leading-none">Project Track</h1>
         <p className="text-white/80 mt-4 max-w-2xl">
-          Photos and videos from activity groups across COESSING schools.
+          Photos and videos from project tracks across COESSING schools.
         </p>
       </div>
 
@@ -174,9 +174,9 @@ const Page = () => {
       </div>
 
       <div ref={sentinelRef} className="h-12" />
-      {loading && <p className="text-white/70">Loading activities...</p>}
+      {loading && <p className="text-white/70">Loading project tracks...</p>}
       {!loading && !error && !items.length && (
-        <p className="text-white/60">No activities match these filters.</p>
+        <p className="text-white/60">No project tracks match these filters.</p>
       )}
     </div>
   )

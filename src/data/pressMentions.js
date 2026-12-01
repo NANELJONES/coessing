@@ -1,6 +1,6 @@
 export const pressMentions = [
   {
-    source: 'Schmidt Sciences',
+    source: 'Schmidt Science Impact Report',
     date: '2025',
     link: 'https://www.schmidtsciences.org/profile-2025/oceanography-that-stays-in-ghana/',
   },

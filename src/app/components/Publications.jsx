@@ -78,9 +78,9 @@ const Publications = () => {
                   className="border border-white/20 bg-white/5 backdrop-blur-sm p-4"
                 >
                   <p className="text-white leading-snug">{item.title}</p>
-                  {item.files?.length > 0 && (
+                  {(item.files?.length > 0 || item.link) && (
                     <div className="mt-3 flex flex-col gap-2">
-                      {item.files.map((file) => {
+                      {item.files?.map((file) => {
                         const image = (file.mimeType || '').startsWith('image/')
                         return (
                           <a
@@ -101,6 +101,16 @@ const Publications = () => {
                           </a>
                         )
                       })}
+                      {item.link ? (
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-secondary_color hover:underline break-all"
+                        >
+                          {item.link.replace(/^https?:\/\//, '')}
+                        </a>
+                      ) : null}
                     </div>
                   )}
                 </div>

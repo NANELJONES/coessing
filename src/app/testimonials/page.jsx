@@ -18,7 +18,7 @@ const MediaThumb = ({ item, onPlayVideo }) => {
       <button
         type="button"
         onClick={() => onPlayVideo(src)}
-        className="relative w-full h-[300px] lg:h-[20em] overflow-hidden bg-black/40 group !p-0 !rounded-none !border-0 !bg-none"
+        className="relative aspect-[3/4] w-full overflow-hidden bg-black/40 group !p-0 !rounded-none !border-0 !bg-none"
         style={{ backgroundImage: 'none', background: 'rgba(0,0,0,0.4)', borderRadius: 0 }}
         aria-label={`Play video testimonial from ${item.title || 'participant'}`}
       >
@@ -40,13 +40,13 @@ const MediaThumb = ({ item, onPlayVideo }) => {
   }
 
   return (
-    <div className="relative w-full h-[300px] lg:h-[20em] overflow-hidden">
+    <div className="relative aspect-[3/4] w-full overflow-hidden">
       <Image
         src={src}
         alt={item.title || 'testimonial'}
         fill
-        sizes="(min-width:1280px) 10vw,(min-width:1024px) 12vw,25vw"
-        className="object-cover"
+        sizes="(min-width:1024px) 28vw, 100vw"
+        className="object-cover object-top"
       />
     </div>
   )
@@ -67,7 +67,7 @@ const VideoOverlay = ({ src, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/85 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] bg-black/80"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -76,17 +76,18 @@ const VideoOverlay = ({ src, onClose }) => {
       <button
         type="button"
         onClick={onClose}
-        className="absolute top-4 right-4 z-10 !p-3 !rounded-full !border-white/40 !bg-black/50 !bg-none text-white"
-        style={{ backgroundImage: 'none' }}
+        className="gallery-lightbox-close"
         aria-label="Close video"
       >
-        <FiX className="w-6 h-6" />
+        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-black/55 text-white">
+          <FiX className="h-6 w-6" />
+        </span>
       </button>
       <div
-        className="relative w-full max-w-4xl aspect-video bg-black"
+        className="flex h-full w-full items-center justify-center px-4 py-4 pr-[4.5rem] md:pr-[5.5rem]"
         onClick={(e) => e.stopPropagation()}
       >
-        <video src={src} controls autoPlay playsInline className="w-full h-full object-contain" />
+        <video src={src} controls autoPlay playsInline className="max-h-full max-w-4xl w-full bg-black object-contain" />
       </div>
     </div>
   )

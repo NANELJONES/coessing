@@ -186,11 +186,11 @@ const SchoolDetailClient = ({ slug }) => {
     if (transformedSchool.excerpt) items.push({ id: 'about', title: 'About' })
     if (school?.schoolDetails?.raw) items.push({ id: 'details', title: 'Details' })
     if (transformedSchool.instructors?.length) items.push({ id: 'instructors', title: 'Instructors' })
-    if (hasActivities) items.push({ id: 'activities', title: 'Activities' })
+    if (hasActivities) items.push({ id: 'activities', title: 'Project Track' })
     items.push({ id: 'gallery', title: 'Gallery' })
     if (transformedSchool.funders?.length) items.push({ id: 'funders', title: 'Funders' })
     if (transformedSchool.schoolPartners?.length) {
-      items.push({ id: 'school-partners', title: 'School Partners' })
+      items.push({ id: 'school-partners', title: 'Our Partners' })
     }
     return items
   }, [transformedSchool, school, hasActivities])
@@ -420,9 +420,9 @@ const SchoolDetailClient = ({ slug }) => {
 
             {transformedSchool.schoolPartners?.length > 0 && (
               <section id="school-partners" className="scroll-mt-28">
-                <h2 className="!text-[3em] md:!text-[4em] leading-none mb-3">School Partners</h2>
+                <h2 className="!text-[3em] md:!text-[4em] leading-none mb-3">Our Partners</h2>
                 <p className="text-primary_color/60 mb-8 max-w-2xl">
-                  Host institutions and partners for this school.
+                  Host Institutions and Other Partners
                 </p>
                 <OrgGrid items={transformedSchool.schoolPartners} />
               </section>

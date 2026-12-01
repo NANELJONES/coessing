@@ -331,6 +331,7 @@ export async function getProminentDisplays() {
         items.push({
           id: node.id,
           title: node.title || 'Untitled',
+          link: typeof node.link === 'string' ? node.link.trim() : '',
           files: (node.file || []).map(mapMedia).filter(Boolean),
         })
       }

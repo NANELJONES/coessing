@@ -12,7 +12,7 @@ export function isActivityGroup(value) {
 }
 
 export function activityGroupLabel(value) {
-  if (!value) return 'Activities'
+  if (!value) return 'Project Track'
   return LABELS.get(value) || String(value)
 }
 

@@ -9,6 +9,7 @@ import SchoolPartners from "./components/SchoolPartners"
 import Partners from "./components/Partners"
 // import AffiliatedActions from "./components/AffiliatedActions"
 import FeaturedMentions from "./components/FeaturedMentions"
+import SummerSchools from "./components/SummerSchools"
 import ContactForm from "./components/ContactForm"
 import Credits from "./components/Credits"
 import OceanWaves from "./components/OceanWaves"
@@ -29,6 +30,7 @@ export default function Home() {
       <AppreciatedPartner/>
       <SchoolPartners/>
       <Partners/>
+      <SummerSchools/>
       {/* <AffiliatedActions/> */}
       <FeaturedMentions/>
       <ContactForm siteName="COESSING" siteLink="https://coessing.org" imageLink="/gallery/9.jpg" />
