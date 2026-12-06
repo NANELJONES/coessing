@@ -18,7 +18,14 @@ const SchoolActivities = ({ schoolId, onAvailability }) => {
       const collected = []
       let skip = 0
       let hasNext = true
+      let preferredOrder = []
       try {
+        const typesRes = await fetch('/api/activity-types', { cache: 'no-store' })
+        const typesJson = await typesRes.json()
+        if (typesJson.success && Array.isArray(typesJson.data)) {
+          preferredOrder = typesJson.data.map((type) => type.activityName).filter(Boolean)
+        }
+
         while (hasNext) {
           const res = await fetch(
             `/api/activities?schoolId=${encodeURIComponent(schoolId)}&first=24&skip=${skip}`,
@@ -34,7 +41,7 @@ const SchoolActivities = ({ schoolId, onAvailability }) => {
         }
         if (cancelled) return
         setGroups(
-          groupActivities(collected).map((group) => ({
+          groupActivities(collected, preferredOrder).map((group) => ({
             ...group,
             media: group.entries.flatMap((entry) => entry.gallery || []),
           }))

@@ -9,13 +9,13 @@ import {
 } from 'react-icons/hi'
 
 const SLIDER_IMAGES = [
-  '/gallery/2.JPG',
-  '/gallery/4.JPG',
-  '/gallery/6.jpg',
-  '/gallery/8.jpg',
-  '/gallery/3.JPG',
-  '/gallery/7.jpg',
-]
+  '/mission images/WhatsApp Image 2026-12-04 at 5.43.49 AM.jpeg',
+  '/mission images/WhatsApp Image 2026-12-04 at 5.43.49 AM (1).jpeg',
+  '/mission images/WhatsApp Image 2026-12-04 at 5.43.50 AM.jpeg',
+  '/mission images/WhatsApp Image 2026-12-04 at 5.43.50 AM (1).jpeg',
+  '/mission images/WhatsApp Image 2026-12-04 at 5.44.57 AM.jpeg',
+  '/mission images/WhatsApp Image 2026-12-04 at 5.44.57 AM (1).jpeg',
+].map((path) => encodeURI(path))
 
 /** Auto-advancing image only — no dots, arrows, or controls */
 const SharedImageSlider = () => {

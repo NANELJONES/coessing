@@ -21,6 +21,10 @@ const creditBlocks = [
     label: 'Science Communication Team 2025–Current',
     value: 'Richmond Kennedy Quarcoo, Erudite Jones, Gabriel Quaynor, Michael Tsatsu Axolu, Bosede Lydia Ogunwuyi, Stella Aseye Adika',
   },
+  {
+    label: 'Previous Website Team',
+    value: 'Anne Canavati (2016), Paige Martin (2017-2023)',
+  },
 ]
 
 const Credits = () => {

@@ -309,7 +309,17 @@ const AboutUsClient = () => {
   const BackgroundHistory = () => {
     return (
       <div className='flex flex-col gap-[2em]'>
-        <img src="/gallery/1.JPG" alt="COESSING Background History" className='w-full h-full max-h-[400px] object-cover grayscale' />
+        <figure className='flex flex-col gap-3'>
+          <img
+            src="/history.jpeg"
+            alt="Joseph Ansong and Brian Arbic at Damongo Secondary School in 1992"
+            className='w-full h-full max-h-[500px] object-contain bg-black/20'
+          />
+          <figcaption className='text-sm text-white/70 italic leading-relaxed'>
+            Joseph Ansong and Brian Arbic at Damongo Secondary School in 1992, 23 years before
+            they co-founded COESSING.
+          </figcaption>
+        </figure>
         <h1>Background History</h1>
         <div className='grid grid-cols-1 gap-[2em] max-w-4xl'>
           <p className='leading-relaxed text-white/90'>

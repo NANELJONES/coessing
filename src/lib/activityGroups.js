@@ -1,37 +1,41 @@
-export const ACTIVITY_GROUPS = [
-  { value: 'biogeochemistry', label: 'Biogeochemistry' },
-  { value: 'fisheriesAndConservation', label: 'Fisheries and Conservation' },
-  { value: 'sciencePolicyOfPlastics', label: 'Science Policy of Plastics' },
-  { value: 'physicalOceanographyAndModelling', label: 'Physical Oceanography and Modelling' },
-]
-
-const LABELS = new Map(ACTIVITY_GROUPS.map((group) => [group.value, group.label]))
-
-export function isActivityGroup(value) {
-  return LABELS.has(value)
-}
-
 export function activityGroupLabel(value) {
   if (!value) return 'Project Track'
-  return LABELS.get(value) || String(value)
+  return String(value)
 }
 
-export function groupActivities(items = []) {
+/**
+ * Group activity content entries by Activity Type name.
+ * Items may list multiple activityTypes; they appear in each matching group.
+ * @param {Array} items
+ * @param {string[]} preferredOrder - activityName order from the Activity Type model
+ */
+export function groupActivities(items = [], preferredOrder = []) {
   const buckets = new Map()
+
   for (const item of items) {
-    const key = item?.activityType || 'other'
-    if (!buckets.has(key)) buckets.set(key, [])
-    buckets.get(key).push(item)
+    const names =
+      Array.isArray(item?.activityTypes) && item.activityTypes.length
+        ? item.activityTypes
+        : [item?.activityType || item?.activityLabel || 'other']
+
+    for (const name of names) {
+      const key = name || 'other'
+      if (!buckets.has(key)) buckets.set(key, [])
+      buckets.get(key).push(item)
+    }
   }
 
-  const ordered = ACTIVITY_GROUPS.map((group) => group.value).filter((value) => buckets.has(value))
+  const ordered = []
+  for (const name of preferredOrder) {
+    if (buckets.has(name) && !ordered.includes(name)) ordered.push(name)
+  }
   for (const key of buckets.keys()) {
     if (!ordered.includes(key)) ordered.push(key)
   }
 
   return ordered.map((type) => ({
     type,
-    label: activityGroupLabel(type),
+    label: type === 'other' ? 'Project Track' : activityGroupLabel(type),
     entries: buckets.get(type),
   }))
 }

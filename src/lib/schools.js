@@ -13,7 +13,9 @@ import {
   GET_SCHOOL_GALLERY,
   GET_PROMINENT_DISPLAYS,
 } from './queries'
-import { activityGroupLabel, isActivityGroup } from './activityGroups'
+import { activityGroupLabel } from './activityGroups'
+
+const SITE_SCHOOL_TYPE = 'coessing'
 
 /** Prefer slug for URLs; fall back to id when slug is missing. */
 export function getSchoolPath(school) {
@@ -227,15 +229,49 @@ function assertSchoolId(schoolId) {
   return schoolId
 }
 
-function activityContentsQuery({ schoolId, activityType }) {
-  const schoolFilters = ['schoolType: coessing']
-  const id = schoolId ? assertSchoolId(schoolId) : ''
-  if (id) schoolFilters.push(`id: "${id}"`)
+function assertActivityTypeId(activityTypeId) {
+  if (!activityTypeId) return ''
+  if (!/^[A-Za-z0-9_-]+$/.test(activityTypeId)) {
+    throw new Error('Invalid activity type id')
+  }
+  return activityTypeId
+}
 
-  const where = [`school: { ${schoolFilters.join(', ')} }`]
-  if (activityType) {
-    if (!isActivityGroup(activityType)) throw new Error('Invalid activity group')
-    where.push(`activityType: ${activityType}`)
+function activityTypesQuery(schoolType = SITE_SCHOOL_TYPE) {
+  return `
+    query GetActivityTypes {
+      activityTypesConnection(
+        first: 100
+        orderBy: activityName_ASC
+        where: { schoolType_contains_some: [${schoolType}] }
+      ) {
+        edges {
+          node {
+            id
+            activityName
+            schoolType
+          }
+        }
+      }
+    }
+  `
+}
+
+function activityContentsQuery({ schoolId, activityTypeId }) {
+  // Site ownership comes from Activity Type.schoolType, not school.schoolType.
+  // The school relation on activity content is display metadata only.
+  const where = [
+    `activityType_some: { schoolType_contains_some: [${SITE_SCHOOL_TYPE}] }`,
+  ]
+
+  const id = schoolId ? assertSchoolId(schoolId) : ''
+  if (id) {
+    where.push(`school: { id: "${id}" }`)
+  }
+
+  const typeId = activityTypeId ? assertActivityTypeId(activityTypeId) : ''
+  if (typeId) {
+    where.push(`activityType_some: { id: "${typeId}" }`)
   }
 
   return `
@@ -249,7 +285,11 @@ function activityContentsQuery({ schoolId, activityType }) {
         edges {
           node {
             id
-            activityType
+            activityType {
+              id
+              activityName
+              schoolType
+            }
             gallery { url mimeType fileName }
             school { id slug schoolName schoolYear }
           }
@@ -260,11 +300,28 @@ function activityContentsQuery({ schoolId, activityType }) {
   `
 }
 
-function mapActivity(node) {
+function mapActivityType(node) {
+  if (!node?.id) return null
   return {
     id: node.id,
-    activityType: node.activityType || '',
-    activityLabel: activityGroupLabel(node.activityType),
+    activityName: node.activityName || '',
+    schoolType: Array.isArray(node.schoolType) ? node.schoolType : [],
+  }
+}
+
+function mapActivity(node) {
+  const types = (Array.isArray(node.activityType) ? node.activityType : [])
+    .map(mapActivityType)
+    .filter(Boolean)
+  const names = types.map((type) => type.activityName).filter(Boolean)
+  const primaryName = names[0] || ''
+
+  return {
+    id: node.id,
+    activityType: primaryName,
+    activityTypes: names,
+    activityLabel: activityGroupLabel(primaryName),
+    activityTypeIds: types.map((type) => type.id),
     gallery: (node.gallery || []).map(mapMedia).filter(Boolean),
     schoolId: node.school?.id || '',
     schoolSlug: node.school?.slug || '',
@@ -299,9 +356,20 @@ export async function getSchoolGallery(id, first = 12, skip = 0) {
   }
 }
 
+export async function getActivityTypes({ schoolType = SITE_SCHOOL_TYPE } = {}) {
+  try {
+    const data = await graphcms.request(activityTypesQuery(schoolType))
+    const edges = data?.activityTypesConnection?.edges || []
+    return edges.map((edge) => mapActivityType(edge?.node)).filter(Boolean)
+  } catch (error) {
+    console.error('Error fetching activity types:', error)
+    return []
+  }
+}
+
 export async function getActivityContents({ first = 12, skip = 0, schoolId, activityType } = {}) {
   try {
-    const query = activityContentsQuery({ schoolId, activityType })
+    const query = activityContentsQuery({ schoolId, activityTypeId: activityType })
     const data = await graphcms.request(query, { first, skip })
     const connection = data.activityContentsConnection
     const edges = connection?.edges || []

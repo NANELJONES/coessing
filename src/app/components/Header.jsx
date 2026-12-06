@@ -4,10 +4,10 @@ import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const GALLERY_IMAGES = [
+  '/new-images/WhatsApp Image 2026-11-25 at 3.01.21 PM.jpeg',
   '/new-images/WhatsApp Image 2026-11-25 at 3.01.20 PM.jpeg',
   '/new-images/WhatsApp Image 2026-11-25 at 3.01.20 PM (1).jpeg',
   '/new-images/WhatsApp Image 2026-11-25 at 3.01.20 PM (2).jpeg',
-  '/new-images/WhatsApp Image 2026-11-25 at 3.01.21 PM.jpeg',
   '/new-images/WhatsApp Image 2026-11-25 at 3.01.21 PM (1).jpeg',
   '/new-images/WhatsApp Image 2026-11-25 at 3.01.21 PM (2).jpeg',
   '/new-images/WhatsApp Image 2026-11-25 at 3.01.21 PM (3).jpeg',
@@ -51,7 +51,7 @@ const Header = () => {
           transition={{ duration: 0.8, delay: 0.15 }}
         >
           <h6 className="text-white/90 leading-relaxed max-w-lg">
-            One week immersive summer schools alternating between Ghana and Nigeria uniting researchers, fostering innovation, and amplifying African ocean science leadership
+            Coastal Ocean Environment Summer School in Nigeria and Ghana (COESSING) is a Week-long immersive summer school whose goal is to bring ocean scientists from around the world to West Africa to foster beneficial collaborations and build ocean science capacity in West Africa.
           </h6>
           <div className="flex gap-4 text-sm">
             <Link href="/schools">

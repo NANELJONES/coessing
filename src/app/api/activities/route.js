@@ -1,5 +1,4 @@
 import { getActivityContents } from '@/lib/schools'
-import { isActivityGroup } from '@/lib/activityGroups'
 
 export async function GET(request) {
   try {
@@ -8,10 +7,6 @@ export async function GET(request) {
     const skip = parseInt(searchParams.get('skip') || '0', 10)
     const schoolId = searchParams.get('schoolId') || ''
     const activityType = searchParams.get('activityType') || ''
-
-    if (activityType && !isActivityGroup(activityType)) {
-      return Response.json({ success: false, message: 'Invalid activity group' }, { status: 400 })
-    }
 
     const { items, pageInfo } = await getActivityContents({
       first: Number.isFinite(first) && first > 0 ? Math.min(first, 50) : 12,
