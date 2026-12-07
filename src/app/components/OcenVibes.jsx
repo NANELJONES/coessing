@@ -54,7 +54,11 @@ const OcenVibes = () => {
 
   {/* leftside */}
   <div className="w-full md:w-1/2">
-    <img src="/gallery/4.JPG" alt="COESSING" className='w-full h-full object-cover' />
+    <img
+      src={encodeURI('/mission images/WhatsApp Image 2026-12-04 at 5.43.49 AM.jpeg')}
+      alt="COESSING"
+      className='w-full h-full object-cover'
+    />
 
 
   </div>

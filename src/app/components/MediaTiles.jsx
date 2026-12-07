@@ -15,7 +15,7 @@ const MediaTiles = ({ items = [] }) => {
 
   return (
     <>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
         {items.map((item, index) => {
           if (isVideoMedia(item)) {
             return (

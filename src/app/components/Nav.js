@@ -12,8 +12,9 @@ const nav_options = [
   { nav_name: "About Us", nav_link: "/aboutUs" },
   { nav_name: "Our Schools", nav_link: "/schools", isSchools: true },
   { nav_name: "Testimonials", nav_link: "/testimonials" },
-  { nav_name: "Project Track", nav_link: "/activities" },
-  { nav_name: "Community Voice", nav_link: "/community-voice" },
+  { nav_name: "Project Tracks", nav_link: "/activities" },
+  { nav_name: "Knowledge Hub", nav_link: "/knowledge-hub" },
+  { nav_name: "Community Voices", nav_link: "/community-voice" },
 ];
 
 const Nav = () => {

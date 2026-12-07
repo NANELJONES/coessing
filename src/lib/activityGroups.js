@@ -1,5 +1,5 @@
 export function activityGroupLabel(value) {
-  if (!value) return 'Project Track'
+  if (!value) return 'Project Tracks'
   return String(value)
 }
 
@@ -35,7 +35,7 @@ export function groupActivities(items = [], preferredOrder = []) {
 
   return ordered.map((type) => ({
     type,
-    label: type === 'other' ? 'Project Track' : activityGroupLabel(type),
+    label: type === 'other' ? 'Project Tracks' : activityGroupLabel(type),
     entries: buckets.get(type),
   }))
 }

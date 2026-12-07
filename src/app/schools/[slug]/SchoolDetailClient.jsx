@@ -186,7 +186,7 @@ const SchoolDetailClient = ({ slug }) => {
     if (transformedSchool.excerpt) items.push({ id: 'about', title: 'About' })
     if (school?.schoolDetails?.raw) items.push({ id: 'details', title: 'Details' })
     if (transformedSchool.instructors?.length) items.push({ id: 'instructors', title: 'Instructors' })
-    if (hasActivities) items.push({ id: 'activities', title: 'Project Track' })
+    if (hasActivities) items.push({ id: 'activities', title: 'Project Tracks' })
     items.push({ id: 'gallery', title: 'Gallery' })
     if (transformedSchool.funders?.length) items.push({ id: 'funders', title: 'Funders' })
     if (transformedSchool.schoolPartners?.length) {
@@ -389,7 +389,7 @@ const SchoolDetailClient = ({ slug }) => {
               </section>
             )}
 
-            <SchoolActivities schoolId={school.id} onAvailability={setHasActivities} />
+            <SchoolActivities onAvailability={setHasActivities} />
 
             <section id="gallery" className="scroll-mt-28">
               <h2 className="!text-[3em] md:!text-[4em] leading-none mb-8">Gallery</h2>

@@ -249,6 +249,9 @@ function activityTypesQuery(schoolType = SITE_SCHOOL_TYPE) {
           node {
             id
             activityName
+            description
+            gallery { url mimeType fileName }
+            link
             schoolType
           }
         }
@@ -302,9 +305,17 @@ function activityContentsQuery({ schoolId, activityTypeId }) {
 
 function mapActivityType(node) {
   if (!node?.id) return null
+  const links = Array.isArray(node.link)
+    ? node.link.filter((item) => typeof item === 'string' && item.trim())
+    : typeof node.link === 'string' && node.link.trim()
+      ? [node.link.trim()]
+      : []
   return {
     id: node.id,
     activityName: node.activityName || '',
+    description: node.description || '',
+    gallery: (node.gallery || []).map(mapMedia).filter(Boolean),
+    link: links,
     schoolType: Array.isArray(node.schoolType) ? node.schoolType : [],
   }
 }

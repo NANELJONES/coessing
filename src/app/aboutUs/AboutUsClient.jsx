@@ -4,7 +4,6 @@ import { motion, useScroll, useTransform, useInView } from 'framer-motion'
 import { HiCalendar, HiLocationMarker, HiUsers, HiAcademicCap, HiGlobe, HiLightningBolt, HiHeart, HiStar } from 'react-icons/hi'
 import { FaTwitter, FaFacebook, FaInstagram, FaGlobe } from 'react-icons/fa'
 import FeaturedMentions from '../components/FeaturedMentions'
-import Publications from '../components/Publications'
 import Credits from '../components/Credits'
 const AboutUsClient = () => {
   const [activeTab, setActiveTab] = useState('timeline')
@@ -642,7 +641,6 @@ const AboutUsClient = () => {
   <ParticipantsInitiatives />
   <CoessingSuccess />
   <FeaturedMentions title="COESSING in the Press" />
-  <Publications />
   <FundingPartners />
   <Credits />
   </div>    

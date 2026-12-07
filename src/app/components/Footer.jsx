@@ -55,8 +55,9 @@ const Footer = () => {
           </div>
           <div className="space-y-2">
             <a href="/testimonials" className="block text-xl leading-snug hover:opacity-70 transition">Testimonials</a>
-            <a href="/activities" className="block text-xl leading-snug hover:opacity-70 transition">Project Track</a>
-            <a href="/community-voice" className="block text-xl leading-snug hover:opacity-70 transition">Community</a>
+            <a href="/activities" className="block text-xl leading-snug hover:opacity-70 transition">Project Tracks</a>
+            <a href="/knowledge-hub" className="block text-xl leading-snug hover:opacity-70 transition">Knowledge Hub</a>
+            <a href="/community-voice" className="block text-xl leading-snug hover:opacity-70 transition">Community Voices</a>
             <a href="/contact" className="block text-xl leading-snug hover:opacity-70 transition">Contact</a>
           </div>
           <div className="space-y-2 text-sm col-span-2 md:col-span-1">
