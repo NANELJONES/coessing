@@ -301,3 +301,67 @@ p {
   max-width: 600px !important;
   clear: both;
 }
+
+/* Project track overlay rich text — readable on dark bg + strict type scale */
+.activity-rich-text,
+.activity-rich-text h1,
+.activity-rich-text h2,
+.activity-rich-text h3,
+.activity-rich-text h4,
+.activity-rich-text h5,
+.activity-rich-text h6,
+.activity-rich-text p,
+.activity-rich-text li,
+.activity-rich-text strong,
+.activity-rich-text em {
+  color: #fff !important;
+}
+
+.activity-rich-text p,
+.activity-rich-text li {
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: 0.875rem !important;
+  line-height: 1.7 !important;
+}
+
+.activity-rich-text h1 {
+  font-size: 1.75rem !important;
+  line-height: 1.25 !important;
+  margin: 1.25rem 0 0.75rem !important;
+}
+
+.activity-rich-text h2 {
+  font-size: 1.5rem !important;
+  line-height: 1.3 !important;
+  margin: 1.15rem 0 0.65rem !important;
+}
+
+.activity-rich-text h3 {
+  font-size: 1.3rem !important;
+  line-height: 1.35 !important;
+  margin: 1rem 0 0.55rem !important;
+}
+
+.activity-rich-text h4 {
+  font-size: 1.15rem !important;
+  line-height: 1.4 !important;
+  margin: 0.9rem 0 0.5rem !important;
+}
+
+.activity-rich-text h5 {
+  font-size: 1.05rem !important;
+  line-height: 1.45 !important;
+  margin: 0.8rem 0 0.45rem !important;
+}
+
+.activity-rich-text h6 {
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  margin: 0.7rem 0 0.4rem !important;
+}
+
+.activity-rich-text ul,
+.activity-rich-text ol {
+  font-size: 0.875rem !important;
+  line-height: 1.7 !important;
+}

@@ -44,7 +44,7 @@ const Page = () => {
         <div className="lg:sticky top-0 lg:h-screen flex flex-col border-b lg:border-b-0 lg:border-r border-white justify-between items-start lg:col-span-1 pb-6 lg:pb-0 gap-6">
           <div>
             <h1 className="text-white !text-[2em] sm:!text-[2.5em] md:!text-[3em] leading-none">Project</h1>
-            <h1 className="text-white !text-[2.5em] sm:!text-[3.5em] md:!text-[7em] leading-none">Tracks</h1>
+            <h1 className="text-white !text-[2.2em] sm:!text-[2.8em] md:!text-[4.5em] leading-none">Tracks</h1>
           </div>
           <p className="text-white/80 text-sm max-w-sm">
             Explore Our Project Tracks to see the activities of group members during the summer schools
@@ -70,7 +70,7 @@ const Page = () => {
 
           {error && <p className="text-red-200">{error}</p>}
 
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {visibleTypes.map((activity) => (
               <ActivityTypeCard key={activity.id} activity={activity} tone="dark" />
             ))}

@@ -67,7 +67,7 @@ const Page = () => {
         <div className="lg:sticky top-0 lg:h-screen flex flex-col border-b lg:border-b-0 lg:border-r border-white justify-between items-start lg:col-span-1 pb-6 lg:pb-0 gap-6">
           <div>
             <h1 className="text-white !text-[2em] sm:!text-[2.5em] md:!text-[3em] leading-none">Community</h1>
-            <h1 className="text-white !text-[2.5em] sm:!text-[3.5em] md:!text-[7em] leading-none">Voices</h1>
+            <h1 className="text-white !text-[2.2em] sm:!text-[2.8em] md:!text-[4.5em] leading-none">Voices</h1>
           </div>
           <p className="text-white/80 text-sm max-w-sm">
             Scroll through the community voices of the students of COESSING.

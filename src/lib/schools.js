@@ -250,6 +250,7 @@ function activityTypesQuery(schoolType = SITE_SCHOOL_TYPE) {
             id
             activityName
             description
+            detailedDescription { raw }
             gallery { url mimeType fileName }
             link
             schoolType
@@ -314,6 +315,7 @@ function mapActivityType(node) {
     id: node.id,
     activityName: node.activityName || '',
     description: node.description || '',
+    detailedDescription: node.detailedDescription?.raw || null,
     gallery: (node.gallery || []).map(mapMedia).filter(Boolean),
     link: links,
     schoolType: Array.isArray(node.schoolType) ? node.schoolType : [],
